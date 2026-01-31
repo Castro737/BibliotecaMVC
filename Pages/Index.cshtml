@@ -1,0 +1,54 @@
+﻿@page
+@model BibliotecaMVC.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Libro[0].Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Libro[0].Autor)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Libro[0].Genero)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Libro[0].AnioPublicacion)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Libro) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Autor)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Genero)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AnioPublicacion)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.LibroId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.LibroId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.LibroId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
